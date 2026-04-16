@@ -1,0 +1,821 @@
+<style>
+  .gh-wrap { max-width: 960px; margin: 0 auto; padding: 0 2rem; }
+  .gh-section { padding: 5rem 0; border-top: 0.5px solid #e2e0da; }
+  .gh-section:first-of-type { border-top: none; }
+
+  :root {
+    --gh-black: #1a1a18;
+    --gh-mid: #6b6b67;
+    --gh-light: #b0afa9;
+    --gh-rule: #e2e0da;
+    --gh-surface: #f2f0eb;
+    --gh-white: #faf9f6;
+    --gh-accent: #3b5c2f;
+    --gh-accent-pale: #eff5ec;
+  }
+
+  .gh-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gh-light);
+    margin-bottom: 1.25rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--gh-black);
+    margin-bottom: 1.5rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--gh-black);
+    margin-bottom: 1rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-p {
+    color: var(--gh-mid);
+    max-width: 60ch;
+    margin-bottom: 1rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .gh-hero { padding: 5rem 0 5rem; border-top: none; }
+
+  .gh-hero-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 3rem;
+  }
+
+  .gh-hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: end;
+  }
+
+  .gh-meta {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1rem;
+    border-top: 0.5px solid var(--gh-rule);
+  }
+
+  .gh-meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--gh-mid);
+    padding: 0.5rem 0;
+    border-bottom: 0.5px solid var(--gh-rule);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-meta-row span:last-child { color: var(--gh-black); font-weight: 500; }
+
+  .gh-btn {
+    display: inline-block;
+    background: var(--gh-black);
+    color: var(--gh-white) !important;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.9rem 2rem;
+    border: none;
+    cursor: pointer;
+    margin-top: 2rem;
+    transition: background 0.2s;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    text-decoration: none !important;
+  }
+
+  .gh-btn:hover { background: var(--gh-accent); }
+
+  .gh-includes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 0.5px solid var(--gh-rule);
+    margin-top: 3rem;
+  }
+
+  .gh-include-item {
+    padding: 2rem 1.5rem;
+    border-right: 0.5px solid var(--gh-rule);
+  }
+
+  .gh-include-item:last-child { border-right: none; }
+
+  .gh-include-num {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gh-accent);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-include-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gh-black);
+    margin-bottom: 0.4rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-include-desc {
+    font-size: 0.82rem;
+    color: var(--gh-light);
+    line-height: 1.5;
+    margin: 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-photo-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--gh-rule);
+    margin-top: 3rem;
+  }
+
+  .gh-photo-strip img {
+    width: 100%;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gh-space-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .gh-feature-row {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 0.5px solid var(--gh-rule);
+    align-items: flex-start;
+  }
+
+  .gh-feature-row:first-child { border-top: 0.5px solid var(--gh-rule); }
+
+  .gh-feature-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--gh-accent-pale);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gh-feature-icon svg { width: 14px; height: 14px; stroke: var(--gh-accent); fill: none; stroke-width: 1.5; }
+
+  .gh-feature-text h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--gh-black);
+    margin-bottom: 0.2rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-feature-text p {
+    font-size: 0.82rem;
+    color: var(--gh-light);
+    margin: 0;
+    line-height: 1.5;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-photo-grid-3 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1px;
+    background: var(--gh-rule);
+    margin-top: 3rem;
+    height: 480px;
+  }
+
+  .gh-photo-grid-3 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gh-photo-grid-3 img:first-child { grid-row: span 2; }
+
+  .gh-pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--gh-rule);
+    border: 0.5px solid var(--gh-rule);
+    margin-top: 3rem;
+  }
+
+  .gh-price-card { background: var(--gh-white); padding: 2.5rem; }
+  .gh-price-card.gh-featured { background: var(--gh-black); }
+
+  .gh-price-name {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gh-light);
+    margin-bottom: 0.75rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-featured .gh-price-name { color: rgba(255,255,255,0.5); }
+
+  .gh-price-tag {
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gh-black);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-featured .gh-price-tag { color: #fff; }
+
+  .gh-price-sub {
+    font-size: 0.75rem;
+    color: var(--gh-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-featured .gh-price-sub { color: rgba(255,255,255,0.45); }
+
+  .gh-price-desc {
+    font-size: 0.85rem;
+    color: var(--gh-mid);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-featured .gh-price-desc { color: rgba(255,255,255,0.6); }
+
+  .gh-price-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; padding: 0; }
+
+  .gh-price-list li {
+    font-size: 0.82rem;
+    color: var(--gh-mid);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-price-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 4px;
+    height: 4px;
+    background: var(--gh-accent);
+    border-radius: 50%;
+  }
+
+  .gh-featured .gh-price-list li { color: rgba(255,255,255,0.55); }
+  .gh-featured .gh-price-list li::before { background: rgba(255,255,255,0.4); }
+
+  .gh-price-note {
+    margin-top: 2rem;
+    font-size: 0.78rem;
+    color: var(--gh-light);
+    border-top: 0.5px solid var(--gh-rule);
+    padding-top: 1rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  .gh-featured .gh-price-note { color: rgba(255,255,255,0.3); border-color: rgba(255,255,255,0.15); }
+
+  .gh-process-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 3rem;
+    max-width: 680px;
+  }
+
+  .gh-process-item {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 0.5px solid var(--gh-rule);
+    align-items: start;
+  }
+
+  .gh-process-item:first-child { border-top: 0.5px solid var(--gh-rule); }
+
+  .gh-process-step {
+    font-size: 0.72rem;
+    color: var(--gh-light);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-top: 0.2rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-process-content h4 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--gh-black);
+    margin-bottom: 0.35rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-process-content p {
+    font-size: 0.85rem;
+    color: var(--gh-mid);
+    margin: 0;
+    line-height: 1.6;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--gh-rule);
+  }
+
+  .gh-photo-grid img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gh-enquiry { background: var(--gh-surface); }
+
+  .gh-enquiry-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .gh-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .gh-form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .gh-form-group.gh-full { grid-column: 1 / -1; }
+
+  .gh-form-group label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gh-light);
+    font-weight: 500;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-form-group input,
+  .gh-form-group select,
+  .gh-form-group textarea {
+    background: var(--gh-white);
+    border: 0.5px solid var(--gh-rule);
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: var(--gh-black);
+    outline: none;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .gh-form-group input:focus,
+  .gh-form-group select:focus,
+  .gh-form-group textarea:focus { border-color: var(--gh-accent); }
+
+  .gh-form-group textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
+
+  .gh-form-disclaimer {
+    font-size: 0.75rem;
+    color: var(--gh-light);
+    margin-top: 0.75rem;
+    line-height: 1.5;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .gh-footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--gh-light);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    padding: 2.5rem 0;
+    border-top: 0.5px solid var(--gh-rule);
+  }
+
+  @media (max-width: 768px) {
+    .gh-hero-inner,
+    .gh-space-grid,
+    .gh-pricing-grid,
+    .gh-enquiry-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .gh-includes { grid-template-columns: 1fr 1fr; }
+    .gh-include-item { border-right: none; border-bottom: 0.5px solid var(--gh-rule); }
+    .gh-include-item:nth-child(odd) { border-right: 0.5px solid var(--gh-rule); }
+    .gh-include-item:last-child { border-bottom: none; }
+    .gh-form-grid { grid-template-columns: 1fr; }
+    .gh-form-group.gh-full { grid-column: 1; }
+    .gh-section { padding: 3.5rem 0; }
+    .gh-hero { padding: 3rem 0; }
+    .gh-footer-inner { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .gh-photo-strip { grid-template-columns: 1fr; }
+    .gh-photo-grid-3 { height: auto; grid-template-columns: 1fr; grid-template-rows: auto; }
+    .gh-photo-grid-3 img:first-child { grid-row: auto; }
+    .gh-section div[style*="grid-template-columns:1fr 1fr"],
+    .gh-section div[style*="grid-template-columns:2fr 1fr"],
+    .gh-section div[style*="grid-template-columns:repeat(3"] { grid-template-columns: 1fr !important; gap: 2rem !important; }
+    .gh-section div[style*="border-left"] { border-left: none !important; padding-left: 0 !important; border-top: 0.5px solid rgba(255,255,255,0.2); padding-top: 2rem; }
+  }
+</style>
+
+<!-- HERO -->
+<div class="gh-section gh-hero">
+  <div class="gh-wrap">
+    <img src="https://freight.cargo.site/t/original/i/C2659404597364025904300804238364/_30A2998-HDR.JPG" alt="Gylsboda compound exterior" class="gh-hero-img">
+    <div class="gh-hero-inner">
+      <div>
+        <p class="gh-eyebrow">Gylsboda &nbsp;·&nbsp; Skåne, Sweden</p>
+        <h1 class="gh-h1">A private retreat for your team</h1>
+        <p class="gh-p">A multi-building compound in Skåne — exclusively yours. Four or more buildings, sleeping up to 20, with a wood-fired sauna, art studio, and high-speed coworking space. No other guests. No noise.</p>
+        <a href="#gh-enquire" class="gh-btn">Enquire about availability</a>
+      </div>
+      <div>
+        <div class="gh-meta">
+          <div class="gh-meta-row"><span>Sleeping capacity</span><span>Up to 20 guests</span></div>
+          <div class="gh-meta-row"><span>Beds</span><span>12 beds across 4+ buildings</span></div>
+          <div class="gh-meta-row"><span>Bathrooms</span><span>7</span></div>
+          <div class="gh-meta-row"><span>Kitchens</span><span>5</span></div>
+          <div class="gh-meta-row"><span>Minimum stay</span><span>2 nights</span></div>
+          <div class="gh-meta-row"><span>Hire</span><span>Exclusive — no other guests</span></div>
+          <div class="gh-meta-row"><span>Starting from</span><span>€3,800</span></div>
+          <div class="gh-meta-row"><span>Location</span><span>Gylsboda, Skåne</span></div>
+          <div class="gh-meta-row"><span>Internet</span><span>High-speed fibre</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT'S INCLUDED -->
+<div class="gh-section">
+  <div class="gh-wrap">
+    <p class="gh-eyebrow">What's included</p>
+    <h2 class="gh-h2">Everything you need. Nothing you don't.</h2>
+    <p class="gh-p">Self-catering gives your group the run of the place. We handle the rest.</p>
+    <div class="gh-includes">
+      <div class="gh-include-item">
+        <div class="gh-include-num">12</div>
+        <div class="gh-include-label">Beds, sleeps 20</div>
+        <p class="gh-include-desc">6 bedrooms, 2 lofts, private cottage, and optional ground floor suite across 4+ buildings</p>
+      </div>
+      <div class="gh-include-item">
+        <div class="gh-include-num" style="font-size:1.8rem;padding-top:0.35rem;">Forest</div>
+        <div class="gh-include-label">Trails &amp; nature</div>
+        <p class="gh-include-desc">Hiking and running trails directly from the property</p>
+      </div>
+      <div class="gh-include-item">
+        <div class="gh-include-num" style="font-size:1.8rem;padding-top:0.35rem;">Sauna</div>
+        <div class="gh-include-label">Wood-fired</div>
+        <p class="gh-include-desc">Exclusively for your group during your stay</p>
+      </div>
+      <div class="gh-include-item">
+        <div class="gh-include-num" style="font-size:1.8rem;padding-top:0.35rem;">Studio</div>
+        <div class="gh-include-label">Art center &amp; cowork</div>
+        <p class="gh-include-desc">Flexible creative space with high-speed fibre throughout</p>
+      </div>
+    </div>
+    <div class="gh-photo-strip">
+      <img src="https://freight.cargo.site/t/original/i/X2658154683912097160630142200860/1-sauna.png" alt="Wood-fired sauna">
+      <img src="https://freight.cargo.site/t/original/i/S2668630697858796622488583760924/_30A2778.JPG" alt="Gylsboda grounds">
+      <img src="https://freight.cargo.site/t/original/i/X2729752766972604821380050414620/Sliperiet-Exterior-Sliperiet-Gylsboda-009.jpg" alt="Sliperiet exterior">
+    </div>
+  </div>
+</div>
+
+<!-- THE SPACE -->
+<div class="gh-section">
+  <div class="gh-wrap">
+    <div class="gh-space-grid">
+      <div>
+        <p class="gh-eyebrow">The space</p>
+        <h2 class="gh-h2">Remote enough to think. Connected enough to work.</h2>
+        <p class="gh-p">Gylsboda is a multi-building compound in Skåne — southern Sweden's most accessible and varied region. Four or more distinct buildings spread across the grounds give groups genuine breathing room: private spaces to sleep and think, shared spaces to gather and cook.</p>
+        <p class="gh-p">With 7 bathrooms and 5 kitchens distributed across the buildings, large groups move freely without bottlenecks. We provide linens, full cleaning, good coffee, and a curated guide to local experiences, caterers, and adventures.</p>
+        <p class="gh-p">One of the homes was the childhood home of Harry Martinson — Nobel Prize winning author and poet. The compound runs entirely on solar energy with geothermal heating, filtered on-site well water, and is built and finished using ecological materials including linseed oil paints. EV charging is available on site.</p>
+        <p class="gh-p">Local organic farmers, bakers, and butchers are a short drive away — we'll connect you with them before you arrive.</p>
+      </div>
+      <div>
+        <div class="gh-feature-row">
+          <div class="gh-feature-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div class="gh-feature-text"><h4>Exclusive hire</h4><p>The entire compound is yours. No shared spaces with other guests.</p></div>
+        </div>
+        <div class="gh-feature-row">
+          <div class="gh-feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div>
+          <div class="gh-feature-text"><h4>High-speed fibre internet</h4><p>Reliable connectivity for hybrid meetings and deep work.</p></div>
+        </div>
+        <div class="gh-feature-row">
+          <div class="gh-feature-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <div class="gh-feature-text"><h4>Groups of 8 to 20</h4><p>12 beds across 6 bedrooms, 2 lofts, a private cottage, and optional ground floor suite.</p></div>
+        </div>
+        <div class="gh-feature-row">
+          <div class="gh-feature-icon"><svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 4 4-6 4 10"/></svg></div>
+          <div class="gh-feature-text"><h4>Local adventure guides</h4><p>Curated recommendations for kayaking, hiking, foraging, and cultural visits.</p></div>
+        </div>
+        <div class="gh-feature-row">
+          <div class="gh-feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+          <div class="gh-feature-text"><h4>Solar &amp; geothermal</h4><p>Fully solar powered with geothermal heating, filtered well water, and ecological building materials throughout.</p></div>
+        </div>
+        <div class="gh-feature-row">
+          <div class="gh-feature-icon"><svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/><line x1="13" y1="16" x2="13" y2="16"/></svg></div>
+          <div class="gh-feature-text"><h4>EV charging on site</h4><p>Electric vehicle charging available for an additional cost.</p></div>
+        </div>
+        <div class="gh-feature-row">
+          <div class="gh-feature-icon"><svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 4 4-6 4 10"/></svg></div>
+          <div class="gh-feature-text"><h4>Local organic produce</h4><p>Direct access to local organic farmers, bakers, and butchers. We make the introductions before you arrive.</p></div>
+        </div>
+        <div class="gh-feature-row">
+          <div class="gh-feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div class="gh-feature-text"><h4>Flexible dates</h4><p>Weekday and weekend availability. Minimum 2 nights.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="gh-photo-grid-3">
+      <img src="https://freight.cargo.site/t/original/i/E2658089793339300470697683807260/070825_Residency_Upstairs_344.jpg" alt="Interior living space">
+      <img src="https://freight.cargo.site/t/original/i/U2729752767009498309527469517852/Transformatorn-Gylsingarna-Sliperiet-Gylsboda-019.jpg" alt="Compound building">
+      <img src="https://freight.cargo.site/t/original/i/R2678474093648655810944750283804/AEF7DF55-08F9-4E11-9D12-521096E9C2CC.poster.JPG" alt="Gylsboda exterior">
+    </div>
+  </div>
+</div>
+
+<!-- SLIPERIET MISSION -->
+<div class="gh-section" style="background: var(--gh-accent);">
+  <div class="gh-wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+      <div>
+        <p class="gh-eyebrow" style="color:rgba(255,255,255,0.5);">Why it matters</p>
+        <h2 class="gh-h2" style="color:#fff;">Your retreat supports something larger</h2>
+        <p class="gh-p" style="color:rgba(255,255,255,0.7);max-width:none;">Bookings at Gylsboda directly support Sliperiet — a nonprofit community arts center working to revitalize this former mining town through arts, culture, and nature. For everyone.</p>
+        <p class="gh-p" style="color:rgba(255,255,255,0.7);max-width:none;">When your team retreats here, you're not just stepping away from the ordinary — you're helping build something in a community that's building itself back. That's a story worth telling.</p>
+      </div>
+      <div style="border-left:0.5px solid rgba(255,255,255,0.2);padding-left:4rem;">
+        <div style="margin-bottom:2rem;">
+          <div style="font-size:2rem;font-weight:300;color:#fff;letter-spacing:-0.02em;line-height:1;margin-bottom:0.4rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Sliperiet</div>
+          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.45);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Gylsboda Community Arts Center</div>
+        </div>
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.7;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;margin-bottom:1rem;">A nonprofit bringing arts residencies, cultural programming, and nature-based community projects to Gylsboda — a mining town with deep roots and a creative future.</p>
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.7;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0;">The art studio and coworking space your team uses is part of Sliperiet's infrastructure — built through grants and community effort, available to you, and open to the village.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HARRY MARTINSON -->
+<div class="gh-section">
+  <div class="gh-wrap">
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:6rem;align-items:start;">
+      <div>
+        <p class="gh-eyebrow">A place with a story</p>
+        <h2 class="gh-h2">The childhood home of a Nobel laureate</h2>
+        <p class="gh-p">One of the compound's buildings was the childhood home of Harry Martinson — Swedish author, poet, and Nobel Prize winner in Literature. His writing was shaped by the forests, landscape, and working life of exactly this part of Sweden.</p>
+        <p class="gh-p">Gylsboda is not a manufactured retreat experience. It's a place that has meant something for a very long time, and continues to.</p>
+      </div>
+      <div style="padding-top:0.5rem;">
+        <div style="border-left:3px solid var(--gh-accent);padding-left:1.5rem;">
+          <p style="font-size:1.1rem;font-style:italic;color:var(--gh-black);line-height:1.7;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;margin-bottom:1rem;">"My home was the whole world, and the whole world was my home."</p>
+          <p style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gh-light);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0;">Harry Martinson · Nobel Prize in Literature, 1974</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="gh-section">
+  <div class="gh-wrap">
+    <p class="gh-eyebrow">Pricing</p>
+    <h2 class="gh-h2">Transparent from the start</h2>
+    <p class="gh-p">Exclusive hire of the entire compound — all buildings, all spaces, for your group only. Priced per stay, not per person. Choose the tier that fits your group size.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--gh-rule);border:0.5px solid var(--gh-rule);margin-top:3rem;">
+      <div style="background:var(--gh-white);padding:2rem;">
+        <p style="font-size:0.7rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--gh-light);margin-bottom:0.75rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Small team</p>
+        <div style="font-size:2.5rem;font-weight:300;color:var(--gh-black);letter-spacing:-0.03em;line-height:1;margin-bottom:0.25rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">€3,800</div>
+        <p style="font-size:0.75rem;color:var(--gh-light);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">2 nights · up to 10 guests</p>
+        <p style="font-size:0.85rem;color:var(--gh-mid);line-height:1.6;margin-bottom:1.5rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Everyone has their own space. Ideal for leadership teams and senior working groups.</p>
+        <ul class="gh-price-list">
+          <li>Exclusive use of entire compound</li>
+          <li>Sauna, studio, and coworking</li>
+          <li>Linens, cleaning, and coffee</li>
+          <li>Local area guide</li>
+          <li>EV charging available</li>
+        </ul>
+        <p class="gh-price-note">50% deposit on booking, 50% due 1 month before arrival. Additional nights from €1,800.</p>
+      </div>
+      <div style="background:var(--gh-black);padding:2rem;">
+        <p style="font-size:0.7rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:0.75rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Medium team</p>
+        <div style="font-size:2.5rem;font-weight:300;color:#fff;letter-spacing:-0.03em;line-height:1;margin-bottom:0.25rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">€4,500</div>
+        <p style="font-size:0.75rem;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">2 nights · up to 15 guests</p>
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:1.5rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">The most popular option. Room to spread out, work together, and properly disconnect.</p>
+        <ul class="gh-price-list">
+          <li>Exclusive use of entire compound</li>
+          <li>Sauna, studio, and coworking</li>
+          <li>Linens, cleaning, and coffee</li>
+          <li>Local area guide</li>
+          <li>EV charging available</li>
+        </ul>
+        <p style="margin-top:2rem;font-size:0.78rem;color:rgba(255,255,255,0.3);border-top:0.5px solid rgba(255,255,255,0.15);padding-top:1rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;line-height:1.6;">50% deposit on booking, 50% due 1 month before arrival. Additional nights from €1,800.</p>
+      </div>
+      <div style="background:var(--gh-white);padding:2rem;">
+        <p style="font-size:0.7rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--gh-light);margin-bottom:0.75rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Full compound</p>
+        <div style="font-size:2.5rem;font-weight:300;color:var(--gh-black);letter-spacing:-0.03em;line-height:1;margin-bottom:0.25rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">€5,500</div>
+        <p style="font-size:0.75rem;color:var(--gh-light);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">2 nights · up to 20 guests</p>
+        <p style="font-size:0.85rem;color:var(--gh-mid);line-height:1.6;margin-bottom:1.5rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Maximum capacity. All buildings, all spaces, every corner of the compound.</p>
+        <ul class="gh-price-list">
+          <li>Exclusive use of entire compound</li>
+          <li>Ground floor suite included</li>
+          <li>Sauna, studio, and coworking</li>
+          <li>Linens, cleaning, and coffee</li>
+          <li>Local area guide</li>
+          <li>EV charging available</li>
+        </ul>
+        <p class="gh-price-note">50% deposit on booking, 50% due 1 month before arrival. Additional nights from €1,800.</p>
+      </div>
+    </div>
+    <p style="font-size:0.8rem;color:var(--gh-light);margin-top:1.5rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">All prices are for exclusive hire of the entire compound regardless of tier. Extended retreat packages (4 nights) available on request.</p>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="gh-section">
+  <div class="gh-wrap">
+    <p class="gh-eyebrow">How it works</p>
+    <h2 class="gh-h2">Simple from first contact to departure</h2>
+    <div class="gh-process-list">
+      <div class="gh-process-item">
+        <span class="gh-process-step">01</span>
+        <div class="gh-process-content"><h4>Send an enquiry</h4><p>Tell us your group size, preferred dates, and what you're hoping to get out of the retreat. We respond within two business days.</p></div>
+      </div>
+      <div class="gh-process-item">
+        <span class="gh-process-step">02</span>
+        <div class="gh-process-content"><h4>We confirm availability and fit</h4><p>A short conversation to make sure Gylsboda is right for your group. No pressure, no sales pitch.</p></div>
+      </div>
+      <div class="gh-process-item">
+        <span class="gh-process-step">03</span>
+        <div class="gh-process-content"><h4>Secure your dates</h4><p>A 50% deposit holds your booking. The remaining 50% is due one month before arrival.</p></div>
+      </div>
+      <div class="gh-process-item">
+        <span class="gh-process-step">04</span>
+        <div class="gh-process-content"><h4>Arrive and take over</h4><p>The compound is prepared and entirely yours. We handle check-in and are on hand if you need anything — otherwise, the space is all yours.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTO BREAK -->
+<div style="border-top: 0.5px solid #e2e0da;">
+  <div class="gh-photo-grid">
+    <img src="https://freight.cargo.site/t/original/i/M2678547054838005445469426641948/BF647E7E-7EFE-4828-909C-E8A1C5DE6543.png" alt="Bedroom interior">
+    <img src="https://freight.cargo.site/t/original/i/I2666051420071897161086357957660/IMG_6228.jpeg" alt="Gylsboda landscape">
+    <img src="https://freight.cargo.site/t/original/i/L2665850215697347804083211693084/Screenshot-2025-11-24-at-13.38.50.png" alt="Aerial view">
+    <img src="https://freight.cargo.site/t/original/i/E2654781635551922532548864338972/IMG_2363.JPG" alt="Compound detail">
+  </div>
+</div>
+
+<!-- ENQUIRY FORM -->
+<div class="gh-section gh-enquiry" id="gh-enquire">
+  <div class="gh-wrap">
+    <div class="gh-enquiry-inner">
+      <div>
+        <p class="gh-eyebrow">Get in touch</p>
+        <h2 class="gh-h2">Check availability</h2>
+        <p class="gh-p">We take a small number of bookings each month to keep the quality high. Tell us about your group and we'll come back to you within two business days.</p>
+        <div style="margin-top:2rem;padding-top:1.5rem;border-top:0.5px solid #e2e0da;">
+          <p style="font-size:0.8rem;color:#b0afa9;line-height:1.7;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Gylsboda has hosted teams from global nonprofits, cultural organisations, and creative companies. Every booking supports Sliperiet — the nonprofit community arts center working to revitalize this former mining town through arts, culture, and nature.</p>
+        </div>
+      </div>
+      <form class="gh-form-grid" onsubmit="ghHandleSubmit(event)">
+        <div class="gh-form-group">
+          <label for="gh-name">Your name</label>
+          <input type="text" id="gh-name" placeholder="Name" required>
+        </div>
+        <div class="gh-form-group">
+          <label for="gh-org">Organisation</label>
+          <input type="text" id="gh-org" placeholder="Organisation name">
+        </div>
+        <div class="gh-form-group">
+          <label for="gh-email">Email address</label>
+          <input type="email" id="gh-email" placeholder="you@organisation.com" required>
+        </div>
+        <div class="gh-form-group">
+          <label for="gh-size">Group size</label>
+          <select id="gh-size">
+            <option value="">Select...</option>
+            <option>8–10 people</option>
+            <option>11–15 people</option>
+            <option>16–20 people</option>
+            <option>Custom / not sure yet</option>
+          </select>
+        </div>
+        <div class="gh-form-group">
+          <label for="gh-duration">Duration</label>
+          <select id="gh-duration">
+            <option value="">Select...</option>
+            <option>2 nights</option>
+            <option>3 nights</option>
+            <option>4 nights</option>
+            <option>5+ nights</option>
+            <option>Flexible</option>
+          </select>
+        </div>
+        <div class="gh-form-group">
+          <label for="gh-dates">Preferred dates</label>
+          <input type="text" id="gh-dates" placeholder="e.g. May 2025, flexible">
+        </div>
+        <div class="gh-form-group gh-full">
+          <label for="gh-message">What are you hoping to get out of the retreat?</label>
+          <textarea id="gh-message" placeholder="Tell us about your group, the purpose of the retreat, and anything else that would help us understand what you need."></textarea>
+        </div>
+        <div class="gh-form-group gh-full">
+          <button type="submit" class="gh-btn" id="gh-submit-btn" style="margin-top:0;width:100%;text-align:center;">Send enquiry</button>
+          <p class="gh-form-disclaimer">We respond within two business days. Your details are used only to respond to your enquiry.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="gh-wrap">
+  <div class="gh-footer-inner">
+    <span>Gylsboda Retreats &nbsp;·&nbsp; Skåne, Sweden</span>
+    <span>Part of <a href="https://www.quarryhouses.com" style="color:#6b6b67;">Quarry Houses</a></span>
+  </div>
+</div>
+
+<script>
+function ghHandleSubmit(e) {
+  e.preventDefault();
+  var name = document.getElementById('gh-name').value;
+  var org = document.getElementById('gh-org').value;
+  var email = document.getElementById('gh-email').value;
+  var size = document.getElementById('gh-size').value;
+  var duration = document.getElementById('gh-duration').value;
+  var dates = document.getElementById('gh-dates').value;
+  var message = document.getElementById('gh-message').value;
+  var subject = encodeURIComponent('Retreat enquiry — Gylsboda');
+  var body = encodeURIComponent('Name: ' + name + '\nOrganisation: ' + org + '\nEmail: ' + email + '\nGroup size: ' + size + '\nDuration: ' + duration + '\nPreferred dates: ' + dates + '\n\n' + message);
+  window.location.href = 'mailto:hello@quarryhouses.com?subject=' + subject + '&body=' + body;
+  var btn = document.getElementById('gh-submit-btn');
+  btn.textContent = 'Enquiry sent';
+  btn.style.background = '#3b5c2f';
+  btn.disabled = true;
+}
+document.querySelectorAll('a[href^="#gh-"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    var target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
